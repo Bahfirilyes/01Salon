@@ -140,7 +140,7 @@ class SettingsController extends Controller
             'scope' => url('/dashboard'),
             'display' => 'standalone',
             'background_color' => '#ffffff',
-            'theme_color' => '#0b1f3a',
+            'theme_color' => '#068fd9',
             'icons' => [
                 ['src' => asset('img/apple-touch-icon.png'), 'sizes' => '180x180', 'type' => 'image/png'],
             ],

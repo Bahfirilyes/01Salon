@@ -8,7 +8,7 @@
     <link rel="icon" type="image/png" href="{{ asset('img/favicon.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('img/apple-touch-icon.png') }}">
     <link rel="manifest" href="{{ route('app.manifest') }}">
-    <meta name="theme-color" content="#0b1f3a">
+    <meta name="theme-color" content="#068fd9">
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800|cairo:400,600,700&display=swap" rel="stylesheet">
     <script>window.I18N = {{ \Illuminate\Support\Js::from(['copied' => __('Copié')]) }};</script>

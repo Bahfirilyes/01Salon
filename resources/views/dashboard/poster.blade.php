@@ -21,7 +21,7 @@
         .steps { display: flex; gap: 3mm; margin: 5mm 8mm 0; font-size: 3.8mm; font-weight: 800; }
         .steps span { flex: 1; padding: 2.5mm 2mm; border-radius: 3mm; background: #f4f7fb; }
         .foot { margin-top: auto; padding: 4mm; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 3mm; color: #8a97a8; direction: ltr; }
-        .bar { position: sticky; top: 0; display: flex; justify-content: center; gap: 8px; padding: 10px; background: #0b1f3a; }
+        .bar { position: sticky; top: 0; display: flex; justify-content: center; gap: 8px; padding: 10px; background: #001643; }
         .bar button, .bar a { font: 700 14px 'Plus Jakarta Sans', sans-serif; padding: 9px 16px; border-radius: 8px; border: 0; background: #008cd9; color: #fff; text-decoration: none; cursor: pointer; }
         .bar a { background: rgba(255,255,255,.12); }
         @media print { .bar { display: none; } html, body { background: #fff; } .sheet { margin: 0; } }

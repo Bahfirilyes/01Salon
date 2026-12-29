@@ -117,7 +117,7 @@ return new class extends Migration
             $table->string('p256dh', 200);
             $table->string('auth', 100);
             $table->timestamps();
-            $table->unique(['subscriber_type', 'subscriber_id', 'endpoint_hash']);
+            $table->unique(['subscriber_type', 'subscriber_id', 'endpoint_hash'], 'push_subs_unique'); // nom court : MySQL limite à 64 caractères
         });
 
         Schema::create('settings', function (Blueprint $table) {

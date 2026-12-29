@@ -18,20 +18,21 @@ return [
     'fidelite_url' => rtrim((string) env('FIDELITE_URL', 'http://127.0.0.1:8001'), '/'),
 
     /*
-     * Formules. Prix en DA, à valider.
-     * max_staff : nombre de coiffeurs (null = illimité) ; fidelite : liaison 01Fidélité ; branding : mention 01Salon en bas des pages client.
+     * Formules, prix en DA par an (décision du 29/12/2026). Packs avec 01Fidélité : Essentiel 7 500 DA, Pro 9 900 DA.
+     * max_staff : nombre de coiffeurs (null = illimité) ; fidelite : liaison 01Fidélité (incluse dans les deux formules :
+     * celui qui a aussi 01Fidélité a toujours la liaison) ; branding : mention 01Salon en bas des pages client.
      */
     'plans' => [
         'essentiel' => [
             'name' => 'Essentiel',
-            'price' => 3500,
+            'price' => 5900,
             'max_staff' => 2,
-            'fidelite' => false,
+            'fidelite' => true,
             'branding' => true,
         ],
         'pro' => [
             'name' => 'Pro',
-            'price' => 5900,
+            'price' => 7500,
             'max_staff' => null,
             'fidelite' => true,
             'branding' => false,

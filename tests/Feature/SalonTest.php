@@ -162,10 +162,11 @@ class SalonTest extends TestCase
         $this->assertNotNull($ticket->fresh()->stamped_at);
         Http::assertSent(fn ($r) => str_ends_with($r->url(), '/api/salon/stamp') && $r['phone'] === '213770112233' && $r->hasHeader('Authorization', 'Bearer '.str_repeat('k', 32)));
 
-        // formule Essentiel : liaison en pause, QR du salon
+        // formule Essentiel : la liaison reste active (décision du 29/12/2026)
         $salon->forceFill(['plan' => 'essentiel'])->save();
-        $this->assertFalse($salon->fresh()->fideliteOn());
-        $this->assertSame($salon->publicUrl(), $salon->fresh()->qrUrl());
+        $this->assertTrue($salon->fresh()->fideliteOn());
+
+        $this->assertNotSame($salon->publicUrl(), $salon->fresh()->qrUrl());
     }
 
     public function test_un_salon_ne_touche_pas_aux_tickets_d_un_autre(): void

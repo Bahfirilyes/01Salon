@@ -178,4 +178,23 @@ class SalonTest extends TestCase
         $this->actingAs($a->owner)->post(route('queue.update', [$ticket, 'done']))->assertNotFound();
         $this->assertSame('waiting', $ticket->fresh()->status);
     }
+
+    public function test_abonnement_aux_notifications_salon_et_client(): void
+    {
+        $salon = $this->salon();
+        $salon->forceFill(['queue_open' => true])->save();
+        $sub = fn (string $e) => ['endpoint' => "https://fcm.googleapis.com/fcm/send/$e", 'keys' => ['p256dh' => str_repeat('p', 87), 'auth' => str_repeat('a', 22)]];
+
+        // le salon dans son espace (bug du 29/12/2026 : subscriber_type absent de $fillable)
+        $this->actingAs($salon->owner)->postJson(route('dashboard.push'), $sub('salon'))->assertSuccessful();
+        $this->actingAs($salon->owner)->postJson(route('dashboard.push'), $sub('salon'))->assertSuccessful(); // pas de doublon
+        $this->assertSame(1, $salon->owner->pushSubscriptions()->count());
+
+        // le client qui attend son tour
+        auth()->logout();
+        $this->post(route('ticket.store', $salon->slug), ['name' => 'Amine', 'phone' => '0770 11 22 33']);
+        $ticket = Ticket::sole();
+        $this->postJson(route('ticket.push', [$salon->slug, $ticket->token]), $sub('client'))->assertSuccessful();
+        $this->assertSame(1, $ticket->pushSubscriptions()->count());
+    }
 }

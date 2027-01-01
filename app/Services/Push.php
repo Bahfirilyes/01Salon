@@ -23,6 +23,10 @@ class Push
     /** @return int appareils atteints */
     public static function send(Model $subscriber, string $title, string $body, string $url, ?string $icon = null): int
     {
+        // ticket ou rendez-vous pris depuis la carte 01Fidélité : la notification arrive sur la carte (une seule appli)
+        if (($subscriber instanceof \App\Models\Ticket || $subscriber instanceof \App\Models\Booking) && $subscriber->source === 'card') {
+            return app(Fidelite::class)->notify($subscriber, $title, $body) ? 1 : 0;
+        }
         if (! self::configured()) {
             return 0;
         }

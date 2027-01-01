@@ -83,6 +83,26 @@ class Fidelite
         $salon->forceFill(['fidelite_key' => null, 'fidelite_name' => null, 'fidelite_url' => null, 'fidelite_linked_at' => null])->save();
     }
 
+    /** Notification d'un ticket ou rendez-vous pris depuis la carte : envoyée sur la carte 01Fidélité du client. */
+    public function notify(Ticket|Booking $visit, string $title, string $body): bool
+    {
+        $salon = $visit->salon;
+        if (! $salon->fideliteOn() || ! $visit->phone) {
+            return false;
+        }
+        try {
+            return Http::acceptJson()->timeout(8)->withToken($salon->fidelite_key)->post(config('salon.fidelite_url').'/api/salon/notify', [
+                'phone' => $visit->phone,
+                'title' => $title,
+                'body' => $body,
+            ])->successful();
+        } catch (Throwable $e) {
+            report($e);
+
+            return false;
+        }
+    }
+
     /** Tampon pour un client servi (une seule fois par passage). */
     public function stamp(Ticket|Booking $visit): bool
     {

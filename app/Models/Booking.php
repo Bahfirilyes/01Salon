@@ -12,7 +12,7 @@ class Booking extends Model
     /** Statuts qui occupent le créneau du coiffeur. */
     public const BLOCKING = ['confirmed', 'done'];
 
-    protected $fillable = ['staff_id', 'service_id', 'service_name', 'starts_at', 'ends_at', 'token', 'name', 'phone', 'locale', 'note', 'status'];
+    protected $fillable = ['staff_id', 'service_id', 'service_name', 'starts_at', 'ends_at', 'token', 'name', 'phone', 'locale', 'note', 'status', 'source'];
 
     protected function casts(): array
     {

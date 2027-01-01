@@ -22,3 +22,14 @@ Route::middleware(AdminApiToken::class)->prefix('admin')->group(function () {
     Route::post('/settings/test-mail', [SettingsController::class, 'testMail']);
     Route::post('/reminders', [SettingsController::class, 'runReminders']);
 });
+
+// Carte 01Fidélité du client (applis liées) : file et rendez-vous du salon affichés dans la carte
+Route::prefix('card/{salon:slug}')->middleware('throttle:180,1')->controller(\App\Http\Controllers\CardApi\CardController::class)->group(function () {
+    Route::get('/', 'state');
+    Route::post('/ticket', 'takeTicket');
+    Route::post('/ticket/cancel', 'cancelTicket');
+    Route::get('/slots', 'slots');
+    Route::post('/bookings', 'book');
+    Route::post('/bookings/{booking}/cancel', 'cancelBooking')->whereNumber('booking');
+});
+

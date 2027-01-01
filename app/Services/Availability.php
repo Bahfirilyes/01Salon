@@ -114,6 +114,7 @@ class Availability
                 'note' => $client['note'] ?? null,
                 'locale' => $client['locale'] ?? null,
                 'status' => 'confirmed',
+                'source' => $client['source'] ?? ($bySalon ? 'phone' : 'online'),
             ]);
             $booking->salon()->associate($salon);
             $booking->save();

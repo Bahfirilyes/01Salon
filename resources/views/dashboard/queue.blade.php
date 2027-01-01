@@ -35,7 +35,7 @@
             @forelse ($bookings as $b)
                 <div class="flex items-center gap-3 border-t border-line py-2.5 first:border-0">
                     <b class="w-14 text-lg text-navy" dir="ltr">{{ $b->starts_at->format('H:i') }}</b>
-                    <div class="min-w-0 flex-1"><b class="block truncate">{{ $b->name }}</b><span class="text-sm text-muted">{{ $b->service_name }}@if ($b->staff) · {{ $b->staff->name }}@endif</span></div>
+                    <div class="min-w-0 flex-1"><b class="block truncate">{{ $b->name }}</b><span class="text-sm text-muted"><bdi>{{ $b->service_name }}</bdi>@if ($b->staff) · {{ $b->staff->name }}@endif</span></div>
                     @if ($b->status === 'done')<span class="pill bg-emerald-100 text-emerald-800">{{ __('Servi') }}</span>@endif
                 </div>
             @empty

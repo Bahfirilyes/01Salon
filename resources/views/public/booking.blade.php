@@ -13,7 +13,7 @@
                 <h2 class="mb-3 font-extrabold text-navy">① {{ __('Prestation') }}</h2>
                 <div class="grid gap-2">
                     @foreach ($services as $s)
-                        <label>
+                        <label class="relative">
                             <input type="radio" name="service" value="{{ $s->id }}" class="peer sr-only" required @checked(old('service', $services->count() === 1 ? $s->id : null) == $s->id)>
                             <span class="chip w-full justify-between gap-3 px-4 py-2 text-start">
                                 <span>{{ $s->name }} <span class="block text-xs font-semibold text-muted">{{ $s->durationLabel() }}</span></span>
@@ -28,9 +28,9 @@
                 <section class="pub-card">
                     <h2 class="mb-3 font-extrabold text-navy">② {{ __('Coiffeur') }}</h2>
                     <div class="flex flex-wrap gap-2">
-                        <label><input type="radio" name="staff" value="" class="peer sr-only" @checked(! old('staff'))><span class="chip">{{ __('Peu importe') }}</span></label>
+                        <label class="relative"><input type="radio" name="staff" value="" class="peer sr-only" @checked(! old('staff'))><span class="chip">{{ __('Peu importe') }}</span></label>
                         @foreach ($staff as $m)
-                            <label><input type="radio" name="staff" value="{{ $m->id }}" class="peer sr-only" @checked(old('staff') == $m->id)><span class="chip">{{ $m->name }}</span></label>
+                            <label class="relative"><input type="radio" name="staff" value="{{ $m->id }}" class="peer sr-only" @checked(old('staff') == $m->id)><span class="chip">{{ $m->name }}</span></label>
                         @endforeach
                     </div>
                 </section>
@@ -40,7 +40,7 @@
                 <h2 class="mb-3 font-extrabold text-navy">{{ $staff->count() > 1 ? '③' : '②' }} {{ __('Jour et heure') }}</h2>
                 <div class="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2">
                     @foreach ($days as $i => $d)
-                        <label class="shrink-0">
+                        <label class="relative shrink-0">
                             <input type="radio" name="date" value="{{ $d['date'] }}" class="peer sr-only" @disabled(! $d['open']) @checked(old('date') ? old('date') === $d['date'] : $i === collect($days)->search(fn ($x) => $x['open']))>
                             <span class="chip w-16 flex-col py-1.5 peer-disabled:opacity-40">
                                 <span class="text-xs font-semibold">{{ $i === 0 ? __('Auj.') : ($i === 1 ? __('Demain') : $d['day']->translatedFormat('D')) }}</span>

@@ -24,6 +24,8 @@
         .bar { position: sticky; top: 0; display: flex; justify-content: center; gap: 8px; padding: 10px; background: #001643; }
         .bar button, .bar a { font: 700 14px 'Plus Jakarta Sans', sans-serif; padding: 9px 16px; border-radius: 8px; border: 0; background: #008cd9; color: #fff; text-decoration: none; cursor: pointer; }
         .bar a { background: rgba(255,255,255,.12); }
+        /* sur téléphone : l'affiche A5 est réduite à la largeur de l'écran (l'impression reste en A5) */
+        @media screen and (max-width: 600px) { .sheet { margin: 8px auto; } }
         @media print { .bar { display: none; } html, body { background: #fff; } .sheet { margin: 0; } }
     </style>
 </head>
@@ -56,5 +58,14 @@
     </div>
     <p class="foot">01Salon · {{ config('salon.vendor_name') }}</p>
 </div>
+<script>
+    (function () {
+        var sheet = document.querySelector('.sheet');
+        function fit() { sheet.style.zoom = ''; var w = Math.min(window.innerWidth, screen.width || window.innerWidth); var z = Math.min(1, (w - 16) / sheet.offsetWidth); if (z < 1) sheet.style.zoom = z; }
+        fit(); window.addEventListener('resize', fit);
+        window.addEventListener('beforeprint', function () { sheet.style.zoom = ''; });
+        window.addEventListener('afterprint', fit);
+    })();
+</script>
 </body>
 </html>

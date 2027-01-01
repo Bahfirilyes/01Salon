@@ -25,9 +25,9 @@
         @forelse ($bookings as $b)
             <div @class(['flex flex-wrap items-center gap-3 border-t border-line py-3 first:border-0', 'opacity-50' => in_array($b->status, ['cancelled', 'no_show'])])>
                 <div class="w-16 text-center" dir="ltr"><b class="block text-lg text-navy">{{ $b->starts_at->format('H:i') }}</b><span class="text-xs text-muted">{{ $b->ends_at->format('H:i') }}</span></div>
-                <div class="min-w-0 flex-1">
+                <div class="min-w-0 flex-1 basis-48">
                     <b class="block truncate">{{ $b->name }}</b>
-                    <span class="text-sm text-muted">{{ $b->service_name }}@if ($b->staff) · {{ $b->staff->name }}@endif · <a href="{{ \App\Support\Phone::whatsappLink($b->phone) }}" target="_blank" rel="noopener" class="font-semibold text-brand" dir="ltr">{{ \App\Support\Phone::display($b->phone) }}</a></span>
+                    <span class="text-sm text-muted"><bdi>{{ $b->service_name }}</bdi>@if ($b->staff) · {{ $b->staff->name }}@endif · <a href="{{ \App\Support\Phone::whatsappLink($b->phone) }}" target="_blank" rel="noopener" class="whitespace-nowrap font-semibold text-brand" dir="ltr">{{ \App\Support\Phone::display($b->phone) }}</a></span>
                     @if ($b->note)<p class="text-sm text-ink">« {{ $b->note }} »</p>@endif
                 </div>
                 @switch($b->status)

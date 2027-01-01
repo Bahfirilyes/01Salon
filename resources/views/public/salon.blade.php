@@ -44,7 +44,7 @@
             @if ($services->isNotEmpty())
                 <ul class="mt-3 divide-y divide-line text-sm">
                     @foreach ($services->take(6) as $s)
-                        <li class="flex justify-between gap-3 py-2"><span>{{ $s->name }} <span class="text-muted">· {{ $s->durationLabel() }}</span></span>@if ($s->price)<b dir="ltr">{{ number_format($s->price, 0, ',', "\u{00A0}") }} DA</b>@endif</li>
+                        <li class="flex justify-between gap-3 py-2"><span><bdi>{{ $s->name }}</bdi> <span class="text-muted">· {{ $s->durationLabel() }}</span></span>@if ($s->price)<b dir="ltr">{{ number_format($s->price, 0, ',', "\u{00A0}") }} DA</b>@endif</li>
                     @endforeach
                 </ul>
             @endif

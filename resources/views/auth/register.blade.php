@@ -14,8 +14,8 @@
         <fieldset>
             <legend class="label">{{ __('Type de salon') }}</legend>
             <div class="grid grid-cols-2 gap-3">
-                <label><input type="radio" name="kind" value="men" class="peer sr-only" @checked(old('kind', 'men') === 'men')><span class="flex min-h-12 items-center justify-center rounded-xl border-2 border-line px-3 text-sm font-bold text-navy peer-checked:border-brand peer-checked:bg-brand/5 peer-checked:text-brand">💈 {{ __('Hommes (barbier)') }}</span></label>
-                <label><input type="radio" name="kind" value="women" class="peer sr-only" @checked(old('kind') === 'women')><span class="flex min-h-12 items-center justify-center rounded-xl border-2 border-line px-3 text-sm font-bold text-navy peer-checked:border-brand peer-checked:bg-brand/5 peer-checked:text-brand">💇‍♀️ {{ __('Femmes / esthétique') }}</span></label>
+                <label class="relative"><input type="radio" name="kind" value="men" class="peer sr-only" @checked(old('kind', 'men') === 'men')><span class="flex min-h-12 items-center justify-center rounded-xl border-2 border-line px-3 text-sm font-bold text-navy peer-checked:border-brand peer-checked:bg-brand/5 peer-checked:text-brand">💈 {{ __('Hommes (barbier)') }}</span></label>
+                <label class="relative"><input type="radio" name="kind" value="women" class="peer sr-only" @checked(old('kind') === 'women')><span class="flex min-h-12 items-center justify-center rounded-xl border-2 border-line px-3 text-sm font-bold text-navy peer-checked:border-brand peer-checked:bg-brand/5 peer-checked:text-brand">💇‍♀️ {{ __('Femmes / esthétique') }}</span></label>
             </div>
         </fieldset>
         <div>

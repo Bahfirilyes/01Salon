@@ -29,7 +29,7 @@
                 {{-- placé avant les pastilles : une pastille cochée l'emporte (dernière valeur envoyée) --}}
                 <input type="color" name="color" value="{{ old('color', $salon->color) }}" class="h-9 w-12 cursor-pointer rounded border border-line" aria-label="{{ __('Autre couleur') }}" onclick="document.querySelectorAll('input[name=color][type=radio]').forEach(r => r.checked = false)">
                 @foreach (config('salon.colors') as $c)
-                    <label><input type="radio" name="color" value="{{ $c }}" class="peer sr-only" @checked(strtolower(old('color', $salon->color)) === $c)><span class="block size-9 rounded-full ring-offset-2 peer-checked:ring-3 peer-checked:ring-brand" style="background: {{ $c }}"></span></label>
+                    <label class="relative"><input type="radio" name="color" value="{{ $c }}" class="peer sr-only" @checked(strtolower(old('color', $salon->color)) === $c)><span class="block size-9 rounded-full ring-offset-2 peer-checked:ring-3 peer-checked:ring-brand" style="background: {{ $c }}"></span></label>
                 @endforeach
             </div>
         </div>
@@ -39,7 +39,7 @@
             <legend class="label">{{ __('Ce que vos clients peuvent faire') }}</legend>
             <div class="grid gap-3 sm:grid-cols-3">
                 @foreach (['queue' => ['File d\'attente seule', 'Les clients prennent leur tour à distance (salons hommes).'], 'booking' => ['Rendez-vous seuls', 'Les clients choisissent un créneau (salons femmes, esthétique).'], 'both' => ['Les deux', 'Rendez-vous prioritaires + file pour les clients sans rendez-vous.']] as $mode => [$label, $hint])
-                    <label><input type="radio" name="mode" value="{{ $mode }}" class="peer sr-only" @checked(old('mode', $salon->mode) === $mode)>
+                    <label class="relative"><input type="radio" name="mode" value="{{ $mode }}" class="peer sr-only" @checked(old('mode', $salon->mode) === $mode)>
                         <span class="block h-full rounded-xl border-2 border-line p-3 peer-checked:border-brand peer-checked:bg-brand/5"><b class="block text-navy">{{ __($label) }}</b><span class="text-sm text-muted">{{ __($hint) }}</span></span></label>
                 @endforeach
             </div>

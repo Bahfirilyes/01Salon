@@ -8,7 +8,7 @@
         <p class="big-num mt-2" style="color: var(--c)" dir="ltr">{{ $booking->starts_at->format('H:i') }}</p>
         <p class="mt-3 text-lg font-bold text-navy">{{ $booking->service_name }}</p>
         <p class="text-muted">{{ $booking->staff ? __('avec :name', ['name' => $booking->staff->name]) : '' }}</p>
-        <p class="mt-2 text-sm text-muted">{{ $booking->name }} · <span dir="ltr">{{ \App\Support\Phone::display($booking->phone) }}</span></p>
+        <p class="mt-2 text-sm text-muted">{{ $booking->name }} · <span class="whitespace-nowrap" dir="ltr">{{ \App\Support\Phone::display($booking->phone) }}</span></p>
     </section>
 
     @if ($booking->cancellable())

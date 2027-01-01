@@ -46,7 +46,7 @@
                     <b class="block truncate">{{ $t->name }}</b>
                     <span class="text-sm text-muted">
                         {{ $t->source === 'online' ? __('En ligne') : __('Au salon') }} · {{ $t->created_at->format('H:i') }}@if ($t->service) · {{ $t->service->name }}@endif
-                        @if ($t->phone) · <a href="tel:+{{ $t->phone }}" class="font-semibold text-brand" dir="ltr">{{ \App\Support\Phone::display($t->phone) }}</a>@endif
+                        @if ($t->phone) · <a href="tel:+{{ $t->phone }}" class="whitespace-nowrap font-semibold text-brand" dir="ltr">{{ \App\Support\Phone::display($t->phone) }}</a>@endif
                     </span>
                 </div>
                 <form method="post" action="{{ route('queue.update', [$t, 'call']) }}">@csrf<button class="btn btn-sm">{{ __('Appeler') }}</button></form>

@@ -17,9 +17,14 @@ class SettingsController extends Controller
 {
     public function edit(Request $request)
     {
-        return view('dashboard.settings', ['days' => self::days()]);
+        return view('dashboard.settings', [
+            'days' => self::days(),
+            // cette appli et les applis reliées, chacune avec ses réglages propres
+            'apps' => app(\App\Apps\Settings::class)->all($request->user()),
+        ]);
     }
 
+    /** Partie commune : le salon (appliqué aux autres applis reliées par App\Apps\Sync). */
     public function update(Request $request, Fidelite $fidelite)
     {
         $salon = $request->attributes->get('salon');
@@ -28,14 +33,6 @@ class SettingsController extends Controller
             'phone' => ['nullable', 'string', 'max:20'],
             'whatsapp' => ['nullable', 'string', 'max:20', fn ($a, $v, $fail) => $v === null || Phone::valid($v) || $fail(__('Numéro de téléphone invalide.'))],
             'address' => ['nullable', 'string', 'max:190'],
-            'color' => ['required', 'regex:/^#[0-9a-fA-F]{6}$/'],
-            'mode' => ['required', Rule::in(Salon::MODES)],
-            'avg_minutes' => ['required', 'integer', 'min:5', 'max:240'],
-            'notify_before' => ['required', 'integer', 'min:0', 'max:10'],
-            'slot_minutes' => ['required', Rule::in([10, 15, 20, 30, 60])],
-            'days_ahead' => ['required', 'integer', 'min:0', 'max:60'],
-            'min_notice' => ['required', 'integer', 'min:0', 'max:2880'],
-            'default_locale' => ['required', Rule::in(['ar', 'fr'])],
             'logo' => ['nullable', 'image', 'max:4096'],
             'remove_logo' => ['nullable', 'boolean'],
         ], [], ['name' => __('nom du salon')]);
@@ -47,15 +44,15 @@ class SettingsController extends Controller
             $salon->logo_path = null;
         }
 
-        $salon->fill(collect($data)->except(['logo', 'remove_logo'])->all());
+        $salon->fill(collect($data)->except(['logo', 'remove_logo', 'whatsapp'])->all());
         $salon->whatsapp = Phone::normalize($data['whatsapp'] ?? null);
-        $changed = $salon->isDirty(['name', 'mode']);
+        $changed = $salon->isDirty('name');
         $salon->save();
         if ($changed) {
             $fidelite->sync($salon);
         }
 
-        return back()->with('status', __('Paramètres enregistrés.'));
+        return redirect(route('settings.edit').'#commerce')->with('status', __('Paramètres enregistrés.'));
     }
 
     /** Horaires d'ouverture : jusqu'à deux plages par jour (ex. 09:00–12:30 et 14:00–19:00). */

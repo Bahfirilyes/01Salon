@@ -19,6 +19,11 @@ class SalonController extends Controller
         $mine = collect(session('salon_tickets', []))[$salon->id] ?? null;
         $ticket = $mine ? Ticket::where('salon_id', $salon->id)->where('token', $mine)->whereIn('status', Ticket::ACTIVE)->whereDate('day', today()->toDateString())->first() : null;
 
+        // 01Fidélité reliée : une seule carte pour tout (tour, rendez-vous, fidélité)
+        if ($salon->fideliteOn() && ! $ticket) {
+            return redirect()->away($salon->clientUrl());
+        }
+
         return view('public.salon', [
             'salon' => $salon,
             'waiting' => $salon->hasQueue() ? $queue->waiting($salon)->count() : 0,

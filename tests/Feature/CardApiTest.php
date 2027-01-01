@@ -112,4 +112,18 @@ class CardApiTest extends TestCase
         Http::assertSent(fn ($r) => str_ends_with($r->url(), '/api/salon/notify') && $r['phone'] === '213770112233'
             && $r->hasHeader('Authorization', 'Bearer '.self::KEY));
     }
+
+    public function test_salon_relie_les_pages_client_menent_a_la_carte_unique(): void
+    {
+        $salon = $this->linkedSalon();
+        $this->get(route('salon.show', $salon->slug))->assertRedirect('https://fid.test/c/barber-yacine');
+        $this->get(route('booking.create', $salon->slug))->assertRedirect('https://fid.test/c/barber-yacine');
+        $this->actingAs($salon->owner)->get(route('dashboard'))->assertSee('href="https://fid.test/c/barber-yacine"', false);
+        $this->get(route('settings.edit'))->assertSee('data-copy="https://fid.test/c/barber-yacine"', false);
+
+        // sans liaison : l'ancienne page du salon
+        $salon->forceFill(['fidelite_key' => null, 'fidelite_url' => null, 'fidelite_linked_at' => null])->save();
+        $this->get(route('salon.show', $salon->slug))->assertOk();
+        $this->assertSame(route('salon.show', $salon->slug), $salon->fresh()->clientUrl());
+    }
 }

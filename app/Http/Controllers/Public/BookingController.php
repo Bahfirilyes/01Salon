@@ -19,6 +19,9 @@ class BookingController extends Controller
     public function create(Salon $salon, Availability $availability)
     {
         abort_unless($salon->hasBooking() && $salon->is_active, 404);
+        if ($salon->fideliteOn()) {
+            return redirect()->away($salon->clientUrl()); // les rendez-vous se prennent dans la carte unique
+        }
 
         return view('public.booking', [
             'salon' => $salon,

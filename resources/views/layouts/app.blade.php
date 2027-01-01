@@ -41,7 +41,7 @@
                 <a href="{{ route('services.index') }}" class="nav-link {{ request()->routeIs('services.*') ? 'on' : '' }}">{{ __('Prestations') }}</a>
                 <a href="{{ route('staff.index') }}" class="nav-link {{ request()->routeIs('staff.*') ? 'on' : '' }}">{{ __('Équipe') }}</a>
                 <a href="{{ route('settings.edit') }}" class="nav-link {{ request()->routeIs('settings.*') ? 'on' : '' }}">{{ __('Paramètres') }}</a>
-                <a href="{{ $salon->publicUrl() }}" target="_blank" rel="noopener" class="nav-link">{{ __('Voir la page client') }} ↗</a>
+                <a href="{{ $salon->clientUrl() }}" target="_blank" rel="noopener" class="nav-link">{{ __('Voir la page client') }} ↗</a>
             @endisset
         </nav>
         @include('apps.nav')

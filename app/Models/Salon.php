@@ -206,10 +206,15 @@ class Salon extends Model
         return route('salon.show', $this->slug);
     }
 
-    /** Adresse du QR code : celle de la carte 01Fidélité quand les deux sont liées (QR commun). */
+    /** Page des clients (QR code, lien à partager, « Voir la page client ») : la carte unique 01Fidélité quand les deux sont liées. */
+    public function clientUrl(): string
+    {
+        return $this->fideliteOn() && $this->fidelite_url ? $this->fidelite_url : $this->publicUrl();
+    }
+
     public function qrUrl(): string
     {
-        return $this->fideliteOn() ? $this->fidelite_url : $this->publicUrl();
+        return $this->clientUrl();
     }
 
     public function logoUrl(): ?string

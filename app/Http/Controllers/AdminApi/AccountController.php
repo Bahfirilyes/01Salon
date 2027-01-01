@@ -212,7 +212,7 @@ class AccountController extends Controller
             'is_active' => (bool) $s->is_active,
             'status' => $status,
             'expired_note' => $status === 'expired' ? 'file et réservations en ligne bloquées jusqu\'au paiement' : null,
-            'public_url' => $s->publicUrl(),
+            'public_url' => $s->clientUrl(),
             'metrics' => [
                 ['label' => 'Clients servis 30 j', 'value' => (int) $s->served_30],
                 ['label' => 'Rendez-vous 30 j', 'value' => (int) $s->bookings_30],

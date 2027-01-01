@@ -46,9 +46,9 @@
         <p class="text-sm text-muted">{{ $salon->fideliteOn() ? __('Un seul QR code pour tout : la carte de fidélité, prendre son tour et réserver.') : __('Posez-la à l\'entrée et sur le miroir : vos clients scannent pour prendre leur tour ou réserver.') }}</p>
         <div class="flex flex-wrap items-center gap-2">
             <a href="{{ route('settings.poster') }}" target="_blank" class="btn">{{ __('Imprimer l\'affiche') }}</a>
-            <button type="button" class="btn btn-line" data-copy="{{ $salon->publicUrl() }}">{{ __('Copier le lien du salon') }}</button>
+            <button type="button" class="btn btn-line" data-copy="{{ $salon->clientUrl() }}">{{ __('Copier le lien du salon') }}</button>
         </div>
-        <p class="text-sm text-muted">{{ __('Partagez aussi ce lien sur Facebook, Instagram et WhatsApp :') }} <span class="font-semibold text-navy" dir="ltr">{{ $salon->publicUrl() }}</span></p>
+        <p class="text-sm text-muted">{{ __('Partagez aussi ce lien sur Facebook, Instagram et WhatsApp :') }} <span class="font-semibold text-navy" dir="ltr">{{ $salon->clientUrl() }}</span></p>
     </section>
 
     {{-- liaison par clé : seulement si 01Fidélité n'est pas déjà relié par « Mes applications » --}}
